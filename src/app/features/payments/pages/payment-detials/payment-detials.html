@@ -1,0 +1,44 @@
+<div class="payment-details-container">
+  <h2>Purchase Details</h2>
+
+  @if (deleteError()) {
+    <p class="error">{{ deleteError() }}</p>
+  }
+
+  @let s = state();
+  @if (s.status === 'loading') {
+    <p>Loading purchase details...</p>
+    <mat-progress-bar mode="buffer" />
+  } @else if (s.status === 'error') {
+    <p class="error">{{ s.message }}</p>
+    <a matButton routerLink="/payments">Back to payments</a>
+  } @else {
+    <mat-card class="card">
+      <mat-card-header>
+        <mat-card-title>{{ s.data.amount | currency:'EUR' }}</mat-card-title>
+        <mat-card-subtitle>{{ s.data.type }}</mat-card-subtitle>
+      </mat-card-header>
+
+      <mat-card-content>
+        @if (s.data.transaction) {
+          <p>Method: {{ s.data.transaction }}</p>
+        }
+        @if (s.data.date) {
+          <p>Date: {{ s.data.date | date:'mediumDate' }}</p>
+        }
+      </mat-card-content>
+
+      @if (deleting()) {
+        <mat-progress-bar mode="buffer" />
+      }
+
+      <mat-card-actions>
+        <a matButton="filled" [routerLink]="['/payments', s.data._id, 'edit']">Edit</a>
+        <button matButton="outlined" [disabled]="deleting()" (click)="deletePayment(s.data)">
+          {{ deleting() ? 'Deleting...' : 'Delete' }}
+        </button>
+        <a matButton [routerLink]="['/payments']">Back</a>
+      </mat-card-actions>
+    </mat-card>
+  }
+</div>
