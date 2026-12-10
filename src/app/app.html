@@ -1,3 +1,9 @@
-<h1>2026 Project P2</h1>
+<h1>2026 Project P3</h1>
+@if(auth.isAuthenticated()){
+    <span>{{auth.curentUser()?.email}}</span>
+    <button mat-button (click)="auth.logout()">LogOut</button>
+}@else{
+    <a mat-button routerLink="/login">LogIn</a>
+}
 
 <router-outlet />
