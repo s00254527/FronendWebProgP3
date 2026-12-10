@@ -16,4 +16,5 @@ export function withLoadState<T>(source: Observable<T>): Observable<LoadState<T>
     //catchError catches any errors that occur in the observable and returns a new observable with the error message.
     catchError((err: Error) => of<LoadState<T>>({ status: 'error', message: err.message })),
   );
+  
 }
