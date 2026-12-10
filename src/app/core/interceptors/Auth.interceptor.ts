@@ -4,16 +4,17 @@ import {AuthCustom} from '../auth/auth-custom';
 import {HttpClient} from '@angular/common/http';
 import {catchError,throwError} from 'rxjs';
 import {HttpInterceptorFn} from '@angular/common/http';
+import {environment} from '../../enviroments/environment.development';
 
 
 export const AuthInterceptor: HttpInterceptorFn =(req, next) => {
     const router = inject(Router);
     const authService = inject(AuthCustom);
 
-    const apiUrl  = `http://localhost:3000/api/v1/`;
+   
     const jwt = authService.token;
 
-    const authRequest = req.url.startsWith(apiUrl) && jwt
+    const authRequest = req.url.startsWith(`${environment.apiUri}/`) && jwt
     ? req.clone({setHeaders:{Authorization:`Bearer ${jwt}`}}):req
 
 

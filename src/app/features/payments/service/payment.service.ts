@@ -6,7 +6,8 @@ import { catchError } from 'rxjs/internal/operators/catchError';
 import { throwError } from 'rxjs/internal/observable/throwError';
 import { CreatePaymentDto,UpdatePaymentDto } from '../models/payment.model';
 import { Router } from '@angular/router';
-
+//importing the environment 
+import {environment} from '../../../enviroments/environment.development';
 @Injectable({
   providedIn: 'root',
 })
@@ -14,7 +15,7 @@ export class PaymentService {
   //injecting http client so we can use it. 
   private http = inject(HttpClient);
   //this is to read the db when its on localhost 3k
-  private apiUrl = 'http://localhost:3000/Api/V1/Purchases';
+  private apiUrl = `${environment.apiUri}/Purchases`;
  private readonly router = inject(Router);
   //get payments constructor to use both urls to get 
 

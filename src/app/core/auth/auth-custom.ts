@@ -3,6 +3,7 @@ import {HttpClient} from '@angular/common/http';
 import {Observable,map,tap} from 'rxjs';
 import {LoginUserDto,RegisterUserDto,User} from '../models/user';
 import {Router} from '@angular/router';
+import{environment} from '../../enviroments/environment.development';
 
 //this is the model for the auth repsonse from the service 
 interface AuthResponse{
@@ -15,7 +16,7 @@ interface AuthResponse{
 })
 export class AuthCustom {
 
-private readonly apiURL = 'http://localhost:3000/api/v1/register';
+private readonly apiURL = `${environment.apiUri}/register`;
 
 
 private http = inject(HttpClient);
