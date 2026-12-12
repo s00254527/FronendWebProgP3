@@ -1,4 +1,4 @@
 export const environment ={
     product:false,
-    apiUri :'http://localhost:3000/api/v1'
+    apiUri :'http://localhost:3000/API/V1'
 }

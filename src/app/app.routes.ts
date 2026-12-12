@@ -12,6 +12,6 @@ export const routes: Routes = [
     {path:'payments/:id',component:PaymentDetials},
     {path:'payments/:id/edit',component:PaymentForm},
     {path:'register',component:Register},
-    {path:'/login',component:Login}
+    {path:'login',component:Login}
     
 ];
