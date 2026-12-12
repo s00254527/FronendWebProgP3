@@ -1,1 +1,33 @@
-<p>register works!</p>
+<h1>Register</h1>
+<form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+    <div>
+        <mat-form-field>
+            <mat-label>Name</mat-label>
+            <input matInput formControlName="name" autocomplete="name">
+            <mat-error>Name is required</mat-error>
+        </mat-form-field>
+    </div>
+
+    <div>
+        <mat-form-field>
+            <mat-label>Email</mat-label>
+            <input matInput formControlName="email" autocomplete="emial">
+            <mat-error>Enter a valid email</mat-error>
+        </mat-form-field>
+        
+    </div>
+
+    <div>
+        <mat-form-field>
+            <mat-label>Password</mat-label>
+            <input matInput formControlName="password" type="password" autocomplete="new-password">
+            <mat-error>Password must be at least 6 characters</mat-error>
+        </mat-form-field>
+    </div>
+
+    <button mat-raised-button type="submit" [disabled]="registerForm.invalid || submitting()">
+        Register
+    </button>
+</form>
+
+<a routerLink="/login">Alerady have an account? Log in</a>

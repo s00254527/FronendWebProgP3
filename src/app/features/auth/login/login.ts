@@ -1,6 +1,6 @@
 import { Component,inject,signal } from '@angular/core';
 import {NonNullableFormBuilder,ReactiveFormsModule,Validators} from '@angular/forms';
-import {Router} from '@angular/router';
+import {Router,RouterLink} from '@angular/router';
 import {finalize} from 'rxjs';
 import {MatSnackBar} from '@angular/material/snack-bar';
 import {MatButton,MatButtonModule} from '@angular/material/button';
@@ -12,7 +12,7 @@ import { MatInputModule } from '@angular/material/input';
 
 @Component({
   selector: 'app-login',
-  imports: [ReactiveFormsModule,MatFormFieldModule,MatInputModule,MatButtonModule],
+  imports: [ReactiveFormsModule,RouterLink,MatFormFieldModule,MatInputModule,MatButtonModule],
   templateUrl: './login.html',
   styleUrl: './login.scss',
 })
