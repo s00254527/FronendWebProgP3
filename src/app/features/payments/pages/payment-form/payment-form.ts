@@ -17,8 +17,6 @@ import { AbstractControl, ValidationErrors, ValidatorFn } from '@angular/forms';
 import { MatSelectModule } from '@angular/material/select';
 
 
-
-
 @Component({
   selector: 'app-payment-form',
   imports: [
@@ -65,6 +63,8 @@ export class PaymentForm {
 }
 
  paymentForm = this.formBuilder.nonNullable.group({
+  //adding this title for the formbuilder. 
+  title:this.formBuilder.nonNullable.control('',Validators.maxLength(60)),
   type: this.formBuilder.control<PurchaseType | null>(null, Validators.required),
   amount: this.formBuilder.control<number | null>(null, [Validators.required, Validators.min(0.01)]),
   transaction : this.formBuilder.control<TransactionType | null>(null),
@@ -74,36 +74,47 @@ export class PaymentForm {
   ]),
 });
 
-onSubmit():void{
-  
-  if(this.paymentForm.invalid){
+onSubmit(): void {
+  if (this.paymentForm.invalid) {
     this.paymentForm.markAllAsTouched();
     return;
   }
-  const {type,amount,transaction,date} = this.paymentForm.getRawValue();
-  if(type === null || amount === null) return; //to ensure the enum is done correctly 
- const newPurchase :CreatePaymentDto = {type ,amount ,transaction: transaction ?? undefined, date:date?? undefined }
- const id = this.id();
 
- const request = id
- ? this.paymentService.updatePayment(id,newPurchase)
- : this.paymentService.addPayment(newPurchase);
- 
- this.saving.set(true);
- this.saveError.set(null);
- request.subscribe({
-  next:(response) =>{
-    this.snackBar.open(`${newPurchase.amount}${newPurchase.type} added sucessfully!`,'Close',
-      {duration:5000});
-      console.log('Car added succesfully:',response);
+  const { title, type, amount, transaction, date } = this.paymentForm.getRawValue();
+  if (type === null || amount === null) return; // to ensure the enum is done correctly
+
+  const newPurchase: CreatePaymentDto = {
+    title: title.trim(),
+    type,
+    amount,
+    transaction: transaction ?? undefined,
+    date: date ?? undefined,
+  };
+
+  const id = this.id();
+  const request = id
+    ? this.paymentService.updatePayment(id, newPurchase)
+    : this.paymentService.addPayment(newPurchase);
+
+  this.saving.set(true);
+  this.saveError.set(null);
+
+  console.log('sending:', newPurchase);
+  request.subscribe({
+    next: (response) => {
+      this.snackBar.open(
+        `€${newPurchase.amount} ${newPurchase.type} ${id ? 'updated' : 'added'} successfully!`,
+        'Close',
+        { duration: 5000 }
+      );
+      console.log('Payment saved successfully:', response);
       this.router.navigate(['/payments']);
-  },
-  error:(err:Error) =>{
-    this.saveError.set(err.message);
-    this.saving.set(false);
-  },
- });
- console.log('sending:',newPurchase);
+    },
+    error: (err: Error) => {
+      this.saveError.set(err.message);
+      this.saving.set(false);
+    },
+  });
 }
 
   ngOnInit():void{
@@ -115,6 +126,7 @@ onSubmit():void{
       next:(payment) =>
         this.paymentForm.patchValue(
           {
+            title:payment.title ?? '',//adding this for payment title
             type:payment.type ,
             amount: payment.amount,
             transaction:payment.transaction ?? null,

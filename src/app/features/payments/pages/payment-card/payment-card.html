@@ -4,6 +4,10 @@
     <mat-card-subtitle>{{ payment().type }}</mat-card-subtitle>
   </mat-card-header>
 
+  @if (payment().title) {
+  <p><strong>{{ payment().title }}</strong></p>
+  }
+
   <mat-card-content>
     @if (payment().transaction) {
       <p>Method: {{ payment().transaction }}</p>

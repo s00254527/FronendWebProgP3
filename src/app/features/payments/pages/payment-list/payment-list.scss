@@ -123,3 +123,15 @@ app-payment-card {
   display: block;
   min-width: 0;
 }
+
+.header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.category-filter {
+  width: min(100%, 16rem);
+  margin-bottom: 1rem;
+}

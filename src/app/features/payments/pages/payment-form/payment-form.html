@@ -1,6 +1,11 @@
 <form [formGroup]="paymentForm" (ngSubmit)="onSubmit()" class="payment-form">
   <h2>Payment Details Form</h2>
 
+  <mat-form-field>
+    <mat-label>Title</mat-label>
+    <input matInput formControlName="title" maxlength="60" placeholder="e.g. Weekly shop" />
+    <mat-hint>Optional</mat-hint>
+  </mat-form-field>
 
    <!-- Type (category) -->
   <mat-form-field>

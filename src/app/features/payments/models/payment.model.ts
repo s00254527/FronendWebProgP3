@@ -21,19 +21,22 @@ Cheque = 'Cheque'
 //this is the main one
 export interface Payment {
     _id?:string;//getting the string for the mongo id
+    title?:string;
     type:PurchaseType;
     amount:number;
     transaction?:TransactionType;
     date?:Date;
 }
-export interface CreatePaymentDto{
-    type:PurchaseType;
-    amount:number;
-    transaction?: TransactionType;
-    date?:Date;
-
+export interface CreatePaymentDto {
+  title?: string;
+  type: PurchaseType;
+  amount: number;
+  transaction?: TransactionType;
+  date?: Date;
 }
+
 export interface UpdatePaymentDto{
+    title?:string;
     type:PurchaseType;
     amount:number;
     transaction?:TransactionType;

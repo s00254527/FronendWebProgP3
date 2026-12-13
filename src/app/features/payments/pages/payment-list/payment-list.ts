@@ -1,4 +1,4 @@
-import { Component, computed,inject } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { PaymentService } from '../../service/payment.service';
 import { PaymentCard } from '../payment-card/payment-card';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -11,6 +11,13 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatCardModule } from '@angular/material/card';
 import { CurrencyPipe, PercentPipe } from '@angular/common';
 import {AuthCustom} from '../../../../core/auth/auth-custom';
+
+//this is for the search filter
+import {MatInputModule} from '@angular/material/input';
+import {MatSelectModule} from '@angular/material/select';
+import {PurchaseType} from '../../models/payment.model';
+
+
 //adding the slice colours 
 const SLICE_COLOURS = [
    '#4285f4', '#ea4335', '#fbbc04', '#34a853', '#9c27b0',
@@ -28,7 +35,9 @@ const SLICE_COLOURS = [
       MatFormFieldModule,
       MatCardModule,
       CurrencyPipe,
-      PercentPipe
+      PercentPipe,
+      MatSelectModule,
+      MatInputModule
     ],
   templateUrl: './payment-list.html',
   styleUrl: './payment-list.scss',
@@ -44,6 +53,24 @@ export class PaymentList {
   //speed it up compared to the worksheets. 
   state = toSignal(withLoadState(this.paymentService.getPayments()),
 {requireSync:true});
+
+//adding the searching things for this:
+readonly categories = Object.values(PurchaseType);
+readonly searchTerm = signal('');
+readonly category = signal('');
+
+readonly filtered = computed(() => {
+  const s = this.state();
+  if(s.status !== 'loaded') return [];
+
+  const term = this.searchTerm().trim().toLowerCase();
+  const category = this.category();
+
+  return s.data.filter(p=>
+ (!category || p.type === category) &&
+    (!term || `${p.title ?? ''} ${p.type}`.toLowerCase().includes(term))
+  )
+})
 
 //since state holds all of the data im going to make a pi chart to display all of the information and the amount of spending 
 
