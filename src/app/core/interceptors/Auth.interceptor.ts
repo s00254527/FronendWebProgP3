@@ -11,11 +11,15 @@ export const AuthInterceptor: HttpInterceptorFn =(req, next) => {
     const router = inject(Router);
     const authService = inject(AuthCustom);
 
-   
+   //this is the service token
     const jwt = authService.token;
 
+    //this is the authorisation request
     const authRequest = req.url.startsWith(`${environment.apiUri}/`) && jwt
-    ? req.clone({setHeaders:{Authorization:`Bearer ${jwt}`}}):req
+    ? req.clone({setHeaders:{Authorization:`Bearer ${jwt}`}}):req;
+
+    //401 shouldnt log the user out 
+    const isSessionCall = req.url.endsWith('/refresh')  || req.url.endsWith('/logout');
 
 
     return next(authRequest).pipe(
@@ -23,7 +27,7 @@ export const AuthInterceptor: HttpInterceptorFn =(req, next) => {
             console.log('Request failed'+err.status);
 
             //handle missing or invalid jwt (401)
-            if(err.status === 401){ //if missing or invalid 
+            if(err.status === 401 && !isSessionCall){ //refreshing the page shouldnt logout the user 
                 authService.logout();//logout the user
                 router.navigate(['/payments']);//navigate to the login page
             }
