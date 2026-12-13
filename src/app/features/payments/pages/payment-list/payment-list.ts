@@ -10,6 +10,7 @@ import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatCardModule } from '@angular/material/card';
 import { CurrencyPipe, PercentPipe } from '@angular/common';
+import {AuthCustom} from '../../../../core/auth/auth-custom';
 //adding the slice colours 
 const SLICE_COLOURS = [
    '#4285f4', '#ea4335', '#fbbc04', '#34a853', '#9c27b0',
@@ -36,6 +37,8 @@ export class PaymentList {
 
   //injecting the payment service into this component 
   private paymentService = inject(PaymentService);
+
+  readonly auth = inject(AuthCustom); //this updes the page if the user is logged in  
 
   //this is for the lazy loading of the state on the webpage, but im going to
   //speed it up compared to the worksheets. 

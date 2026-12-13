@@ -16,7 +16,7 @@ interface AuthResponse{
 })
 export class AuthCustom {
 
-private readonly apiURL = `${environment.apiUri}/register`;
+private readonly apiURL = `${environment.apiUri}/auth`;
 
 
 private http = inject(HttpClient);
@@ -46,7 +46,7 @@ addUser(user:RegisterUserDto):Observable<User>{
 //logging the user in - easy part 
 login(userCredentials:LoginUserDto):Observable<User>{
   return this.http
-  .post<AuthResponse>(`${this.apiURL}/login`,userCredentials)
+  .post<AuthResponse>(`${this.apiURL}/login`,userCredentials,{withCredentials:true})
   .pipe(
     //tapping the response getting the current user, the token and resetting the timer
     tap(res =>{

@@ -25,7 +25,7 @@ export const AuthInterceptor: HttpInterceptorFn =(req, next) => {
             //handle missing or invalid jwt (401)
             if(err.status === 401){ //if missing or invalid 
                 authService.logout();//logout the user
-                router.navigate(['/login']);//navigate to the login page
+                router.navigate(['/payments']);//navigate to the login page
             }
             return throwError(()=> err);
         })

@@ -1,3 +1,9 @@
+<!--Im adding this here to change how the payment list works
+User has to be logged in to show the payments
+
+-->
+@if(auth.isAuthenticated()){
+
 <div class="payment-list-container">
   <div class="list-header">
     <h2>Payment History</h2>
@@ -46,3 +52,6 @@
   </div>
 }
     </div>
+  }@else {
+    <p>Login to show your payments!</p>
+  }
