@@ -19,7 +19,9 @@ export const AuthInterceptor: HttpInterceptorFn =(req, next) => {
     ? req.clone({setHeaders:{Authorization:`Bearer ${jwt}`}}):req;
 
     //401 shouldnt log the user out 
-    const isSessionCall = req.url.endsWith('/refresh')  || req.url.endsWith('/logout');
+    const isSessionCall = req.url.endsWith('/login')
+    || req.url.endsWith('/refresh')
+    || req.url.endsWith('/logout');
 
 
     return next(authRequest).pipe(
